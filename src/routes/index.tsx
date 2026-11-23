@@ -18,12 +18,14 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-const nav = [
+const nav: [string, string][] = [
   ["Início", "#inicio"], ["Sobre nós", "#sobre"], ["Treinamento", "#treinamento"],
-  ["Oportunidades", "#oportunidades"], ["Contato", "#contato"],
+  ["Oportunidades", "#oportunidades"], ["Centro Quantec", "https://centroquantec.com.br/"], ["Contato", "#contato"],
 ];
 
-function Index() {
+const isExternal = (href: string) => /^https?:\/\//.test(href);
+
+export function Index() {
   const [open, setOpen] = useState(false);
   return (
     <div className="font-sans">
@@ -31,13 +33,13 @@ function Index() {
         <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
           <a href="#inicio" className="font-display text-xl tracking-wide">Santa <span className="text-accent">Gestão</span></a>
           <nav className="hidden gap-8 text-sm md:flex">
-            {nav.map(([l, h]) => <a key={h} href={h} className="opacity-80 transition hover:text-accent hover:opacity-100">{l}</a>)}
+            {nav.map(([l, h]) => <a key={h} href={h} {...(isExternal(h) ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="opacity-80 transition hover:text-accent hover:opacity-100">{l}</a>)}
           </nav>
           <button className="md:hidden" aria-label="Menu" onClick={() => setOpen(!open)}>☰</button>
         </div>
         {open && (
           <nav className="flex flex-col gap-4 px-6 pb-6 md:hidden">
-            {nav.map(([l, h]) => <a key={h} href={h} onClick={() => setOpen(false)}>{l}</a>)}
+            {nav.map(([l, h]) => <a key={h} href={h} {...(isExternal(h) ? { target: "_blank", rel: "noopener noreferrer" } : {})} onClick={() => setOpen(false)}>{l}</a>)}
           </nav>
         )}
       </header>
@@ -122,14 +124,12 @@ function Index() {
 
       <footer className="bg-primary py-10 text-sm text-primary-foreground/70">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-6 md:flex-row">
-          <p>© {new Date().getFullYear()} Santa Gestão</p>
-          <div className="flex gap-6">
-            <a href="https://centroquantec.com.br/" className="hover:text-accent">Centro Quantec</a>
-            <a href="https://www.instagram.com/" className="hover:text-accent">Instagram</a>
-            <a href="https://www.facebook.com/" className="hover:text-accent">Facebook</a>
-            <a href="https://vipart.com.br/" className="hover:text-accent">VipArt</a>
-          </div>
+          <p>© 2026 Santa Gestão</p>
+          <a href="https://centroquantec.com.br/" target="_blank" rel="noopener noreferrer" className="hover:text-accent">Centro Quantec</a>
         </div>
+        <p className="mx-auto mt-6 max-w-6xl px-6 text-center">
+          <a href="https://www.vipart.com.br" target="_blank" rel="noopener noreferrer" className="hover:text-accent">Vip Art © 2026 Todos os direitos reservados.</a>
+        </p>
       </footer>
     </div>
   );
