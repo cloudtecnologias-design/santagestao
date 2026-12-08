@@ -160,3 +160,10 @@
 @utility bg-hero { background-image: var(--gradient-hero); }
 @utility eyebrow { font-size: .75rem; letter-spacing: .25em; text-transform: uppercase; font-weight: 700; color: var(--accent); }
 @layer base { h1,h2,h3 { font-family: var(--font-display); } html { scroll-behavior: smooth; } }
+
+/* Remove the complete Lovable branding widget on every page. */
+#lovable-badge {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
