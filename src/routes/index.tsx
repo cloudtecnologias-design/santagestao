@@ -124,11 +124,11 @@ export function Index() {
 
       <footer className="bg-primary py-10 text-sm text-primary-foreground/70">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-6 md:flex-row">
-          <p>© 2026 Santa Gestão</p>
+          <p>© 2027 Santa Gestão</p>
           <a href="https://centroquantec.com.br/" target="_blank" rel="noopener noreferrer" className="hover:text-accent">Centro Quantec</a>
         </div>
         <p className="mx-auto mt-6 max-w-6xl px-6 text-center">
-          <a href="https://www.vipart.com.br" target="_blank" rel="noopener noreferrer" className="hover:text-accent">Vip Art © 2026 Todos os direitos reservados.</a>
+          <a href="https://www.vipart.com.br" target="_blank" rel="noopener noreferrer" className="hover:text-accent">Vip Art © 2027 Todos os direitos reservados.</a>
         </p>
       </footer>
     </div>
