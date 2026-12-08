@@ -40,6 +40,8 @@ const isExternal = (href: string) => /^https?:\/\//.test(href);
 
 export function Index() {
   const [open, setOpen] = useState(false);
+  const [heroImageFailed, setHeroImageFailed] = useState(false);
+  const [portraitImageFailed, setPortraitImageFailed] = useState(false);
   return (
     <>
       <script
@@ -119,14 +121,27 @@ export function Index() {
               <a href="mailto:eni@santagestao.com.br" className="rounded-md border border-primary-foreground/30 px-6 py-3 transition hover:border-accent hover:text-accent">Fale conosco</a>
             </div>
           </div>
-          <img src={`${IMG}/topoNome.jpg`} alt="Santa Gestão — consultoria empresarial e treinamento em gestão de custos" className="w-full rounded-lg shadow-2xl ring-1 ring-accent/30" />
+          {heroImageFailed ? (
+            <div role="img" aria-label="Santa Gestão" className="flex aspect-[4/3] w-full flex-col items-center justify-center rounded-lg border border-accent/40 bg-gradient-to-br from-primary via-primary to-primary/80 p-8 text-center shadow-2xl ring-1 ring-accent/30">
+              <span className="font-display text-4xl tracking-wide text-primary-foreground sm:text-5xl">Santa <span className="text-accent">Gestão</span></span>
+              <span className="mt-4 max-w-xs text-sm text-primary-foreground/75">Consultoria empresarial e gestão de custos</span>
+            </div>
+          ) : (
+            <img src={`${IMG}/topoNome.jpg`} alt="Santa Gestão — consultoria empresarial e treinamento em gestão de custos" onError={() => setHeroImageFailed(true)} className="w-full rounded-lg shadow-2xl ring-1 ring-accent/30" />
+          )}
         </div>
       </section>
 
       <section id="sobre" className="py-24">
         <div className="mx-auto grid max-w-6xl gap-14 px-6 md:grid-cols-[1fr_1.6fr]">
           <div className="md:sticky md:top-28 md:self-start">
-            <img src={`${IMG}/eni-foto.jpg`} alt="Eni Bitencourt dos Santos" className="w-full rounded-lg object-cover shadow-xl" />
+            {portraitImageFailed ? (
+              <div role="img" aria-label="Eni Bitencourt dos Santos" className="flex aspect-[4/5] w-full items-center justify-center rounded-lg bg-secondary shadow-xl">
+                <span className="font-display text-7xl text-primary">EB</span>
+              </div>
+            ) : (
+              <img src={`${IMG}/eni-foto.jpg`} alt="Eni Bitencourt dos Santos" onError={() => setPortraitImageFailed(true)} className="w-full rounded-lg object-cover shadow-xl" />
+            )}
             <h3 className="mt-6 text-2xl">Eni Bitencourt dos Santos</h3>
             <p className="mt-2 text-sm text-muted-foreground">Economista, Consultora Empresarial com foco nos Resultados Pretendidos, pesquisadora de terapias alternativas e saúde há mais de 30 anos.</p>
           </div>
