@@ -1,7 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
+import logoAsset from "@/assets/santa-gestao-logo.jpg.asset.json";
+import portraitAsset from "@/assets/eni-bitencourt.jpg.asset.json";
 
-const IMG = "https://santagestao.com.br/wp-content/uploads/2019/12";
 const SITE_URL = "https://santagestao.com.br/";
 const PAGE_TITLE = "Consultoria em Gestão de Custos e Formação de Preços | Santa Gestão";
 const DESC = "Consultoria empresarial e treinamento in company em gestão de custos, formação de preços e controladoria para empresas. Conheça a Santa Gestão.";
@@ -18,11 +19,9 @@ export const Route = createFileRoute("/")({
       { property: "og:url", content: SITE_URL },
       { property: "og:site_name", content: "Santa Gestão" },
       { property: "og:locale", content: "pt_BR" },
-      { property: "og:image", content: `${IMG}/topoNome.jpg` },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: PAGE_TITLE },
       { name: "twitter:description", content: DESC },
-      { name: "twitter:image", content: `${IMG}/topoNome.jpg` },
     ],
     links: [
       { rel: "canonical", href: SITE_URL },
@@ -127,7 +126,7 @@ export function Index() {
               <span className="mt-4 max-w-xs text-sm text-primary-foreground/75">Consultoria empresarial e gestão de custos</span>
             </div>
           ) : (
-            <img src={`${IMG}/topoNome.jpg`} alt="Santa Gestão — consultoria empresarial e treinamento em gestão de custos" onError={() => setHeroImageFailed(true)} className="w-full rounded-lg shadow-2xl ring-1 ring-accent/30" />
+            <img src={logoAsset.url} width={264} height={146} alt="Santa Gestão — consultoria empresarial e treinamento em gestão de custos" onError={() => setHeroImageFailed(true)} className="w-full rounded-lg shadow-2xl ring-1 ring-accent/30" />
           )}
         </div>
       </section>
@@ -140,7 +139,7 @@ export function Index() {
                 <span className="font-display text-7xl text-primary">EB</span>
               </div>
             ) : (
-              <img src={`${IMG}/eni-foto.jpg`} alt="Eni Bitencourt dos Santos" onError={() => setPortraitImageFailed(true)} className="w-full rounded-lg object-cover shadow-xl" />
+              <img src={portraitAsset.url} width={731} height={1024} alt="Eni Bitencourt dos Santos" onError={() => setPortraitImageFailed(true)} className="w-full rounded-lg object-cover shadow-xl" />
             )}
             <h3 className="mt-6 text-2xl">Eni Bitencourt dos Santos</h3>
             <p className="mt-2 text-sm text-muted-foreground">Economista, Consultora Empresarial com foco nos Resultados Pretendidos, pesquisadora de terapias alternativas e saúde há mais de 30 anos.</p>
@@ -207,7 +206,7 @@ export function Index() {
           <a href="https://centroquantec.com.br/" target="_blank" rel="noopener noreferrer" className="hover:text-accent">Centro Quantec</a>
         </div>
         <p className="mx-auto mt-6 max-w-6xl px-6 text-center">
-          <a href="https://www.vipart.com.br" target="_blank" rel="noopener noreferrer" className="hover:text-accent">Vip Art © 2027 Todos os direitos reservados.</a>
+          <a href="https://www.vipart.com.br" target="_blank" rel="noopener noreferrer" className="hover:text-accent">Vip Art © 2026 Todos os direitos reservados.</a>
         </p>
       </footer>
     </div>

@@ -28,3 +28,5 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Serve site images through imported Lovable asset pointers instead of hotlinking the original website, because its image responses can be blocked by browsers.
