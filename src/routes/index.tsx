@@ -2,17 +2,30 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 
 const IMG = "https://santagestao.com.br/wp-content/uploads/2019/12";
-const DESC = "O objetivo da Santa Gestão é atender as empresas e trabalhar para que elas atinjam melhores resultados rapidamente, mudando a forma como percebem a formação de seus preços.";
+const SITE_URL = "https://santagestao.com.br/";
+const PAGE_TITLE = "Consultoria em Gestão de Custos e Formação de Preços | Santa Gestão";
+const DESC = "Consultoria empresarial e treinamento in company em gestão de custos, formação de preços e controladoria para empresas. Conheça a Santa Gestão.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Santa Gestão — Formação e Gestão de Custos" },
+      { title: PAGE_TITLE },
       { name: "description", content: DESC },
-      { property: "og:title", content: "Santa Gestão — Formação e Gestão de Custos" },
+      { name: "robots", content: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" },
+      { property: "og:title", content: PAGE_TITLE },
       { property: "og:description", content: DESC },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: SITE_URL },
+      { property: "og:site_name", content: "Santa Gestão" },
+      { property: "og:locale", content: "pt_BR" },
+      { property: "og:image", content: `${IMG}/topoNome.jpg` },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: PAGE_TITLE },
+      { name: "twitter:description", content: DESC },
+      { name: "twitter:image", content: `${IMG}/topoNome.jpg` },
+    ],
+    links: [
+      { rel: "canonical", href: SITE_URL },
     ],
   }),
   component: Index,
@@ -28,6 +41,56 @@ const isExternal = (href: string) => /^https?:\/\//.test(href);
 export function Index() {
   const [open, setOpen] = useState(false);
   return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@graph": [
+              {
+                "@type": "Organization",
+                "@id": `${SITE_URL}#organization`,
+                name: "Santa Gestão",
+                url: SITE_URL,
+                description: DESC,
+                email: "eni@santagestao.com.br",
+                founder: {
+                  "@type": "Person",
+                  name: "Eni Bitencourt dos Santos",
+                  jobTitle: "Economista e Consultora Empresarial",
+                },
+                knowsAbout: [
+                  "Gestão de custos",
+                  "Formação de preços",
+                  "Controladoria",
+                  "Consultoria empresarial",
+                  "Treinamento de equipes",
+                  "Gestão financeira",
+                ],
+              },
+              {
+                "@type": "WebSite",
+                "@id": `${SITE_URL}#website`,
+                name: "Santa Gestão",
+                url: SITE_URL,
+                inLanguage: "pt-BR",
+                publisher: { "@id": `${SITE_URL}#organization` },
+              },
+              {
+                "@type": "WebPage",
+                "@id": `${SITE_URL}#webpage`,
+                url: SITE_URL,
+                name: PAGE_TITLE,
+                description: DESC,
+                inLanguage: "pt-BR",
+                isPartOf: { "@id": `${SITE_URL}#website` },
+                about: { "@id": `${SITE_URL}#organization` },
+              },
+            ],
+          }),
+        }}
+      />
     <div className="font-sans">
       <header className="fixed inset-x-0 top-0 z-50 border-b border-primary-foreground/10 bg-primary/90 text-primary-foreground backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
@@ -48,14 +111,15 @@ export function Index() {
         <div className="mx-auto grid max-w-6xl items-center gap-12 px-6 pt-28 pb-20 md:grid-cols-[1.3fr_1fr]">
           <div>
             <p className="eyebrow">Consultoria empresarial</p>
-            <h1 className="mt-4 text-5xl leading-tight md:text-7xl">Santa Gestão</h1>
+            <h1 className="mt-4 text-5xl leading-tight md:text-7xl">Formação e Gestão de Custos para Empresas</h1>
+            <p className="mt-3 text-lg font-medium text-accent">Consultoria empresarial e treinamento in company</p>
             <p className="mt-6 max-w-xl text-lg opacity-85">{DESC}</p>
             <div className="mt-10 flex flex-wrap gap-4">
               <a href="#treinamento" className="rounded-md bg-accent px-6 py-3 font-bold text-accent-foreground transition hover:brightness-110">Conheça o treinamento</a>
               <a href="mailto:eni@santagestao.com.br" className="rounded-md border border-primary-foreground/30 px-6 py-3 transition hover:border-accent hover:text-accent">Fale conosco</a>
             </div>
           </div>
-          <img src={`${IMG}/topoNome.jpg`} alt="Santa Gestão" className="w-full rounded-lg shadow-2xl ring-1 ring-accent/30" />
+          <img src={`${IMG}/topoNome.jpg`} alt="Santa Gestão — consultoria empresarial e treinamento em gestão de custos" className="w-full rounded-lg shadow-2xl ring-1 ring-accent/30" />
         </div>
       </section>
 
@@ -132,5 +196,6 @@ export function Index() {
         </p>
       </footer>
     </div>
+    </>
   );
 }
