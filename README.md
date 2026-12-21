@@ -1,7 +1,7 @@
 # Santagestao
 
 criar um site moderno, responsivo em html, usando os textos, imagens e links do site https://santagestao.com.br/
-
+ok
 This project was built with [Lovable](https://lovable.dev).
 
 **Live app**: https://santagestao.lovable.app
