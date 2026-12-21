@@ -22,6 +22,18 @@ describe("Santa Gestão: serviços e contato", () => {
     expect(screen.getByRole("textbox", { name: /Mensagem/ })).toBeRequired();
   });
 
+  it("prioriza as imagens locais e preserva o fallback de ativos", () => {
+    render(<Index />);
+    const logo = screen.getByRole("img", { name: /Santa Gestão — consultoria/ });
+    expect(logo).toHaveAttribute("src", "/images/topoNome.jpg");
+    const portrait = screen.getByRole("img", { name: "Eni Bitencourt dos Santos" });
+    expect(portrait).toHaveAttribute("src", "/images/eni-foto.jpg");
+    fireEvent.error(logo);
+    expect(logo.getAttribute("src")).toContain("/__l5e/assets-v1/");
+    fireEvent.error(logo);
+    expect(screen.getByRole("img", { name: "Santa Gestão" })).toBeInTheDocument();
+  });
+
   it("abre e fecha o menu mobile e fecha ao escolher um destino", () => {
     render(<Index />);
     const button = screen.getByRole("button", { name: "Abrir menu" });

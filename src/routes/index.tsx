@@ -23,9 +23,12 @@ export const Route = createFileRoute("/")({
       { property: "og:url", content: SITE_URL },
       { property: "og:site_name", content: "Santa Gestão" },
       { property: "og:locale", content: "pt_BR" },
+      { property: "og:image", content: `${SITE_URL}images/topoNome.jpg` },
+      { property: "og:image:alt", content: "Logotipo Santa Gestão" },
       { name: "twitter:card", content: "summary" },
       { name: "twitter:title", content: PAGE_TITLE },
       { name: "twitter:description", content: DESC },
+      { name: "twitter:image", content: `${SITE_URL}images/topoNome.jpg` },
     ],
     links: [
       { rel: "canonical", href: SITE_URL },
@@ -60,8 +63,8 @@ const faq = [
 const serviceIcons = [BarChart3, Calculator, GraduationCap, BriefcaseBusiness];
 
 export function Index() {
-  const [heroImageFailed, setHeroImageFailed] = useState(false);
-  const [portraitImageFailed, setPortraitImageFailed] = useState(false);
+  const [heroImageAttempt, setHeroImageAttempt] = useState(0);
+  const [portraitImageAttempt, setPortraitImageAttempt] = useState(0);
   return (
     <>
       <script
@@ -77,6 +80,7 @@ export function Index() {
                 url: SITE_URL,
                 description: DESC,
                 email: "eni@santagestao.com.br",
+                logo: `${SITE_URL}images/topoNome.jpg`,
                 founder: {
                   "@type": "Person",
                   name: "Eni Bitencourt dos Santos",
@@ -142,13 +146,13 @@ export function Index() {
               <a href="#servicos" className="inline-flex min-h-12 items-center justify-center rounded-lg border border-primary-foreground/40 px-6 py-3 font-bold transition hover:border-accent hover:text-accent">Conheça nossos serviços</a>
             </div>
           </div>
-          {heroImageFailed ? (
+          {heroImageAttempt >= 2 ? (
             <div role="img" aria-label="Santa Gestão" className="flex aspect-[264/146] w-full max-w-lg flex-col items-center justify-center rounded-lg border border-accent/40 bg-gradient-to-br from-primary via-primary to-primary/80 p-8 text-center shadow-2xl ring-1 ring-accent/30">
               <span className="font-display text-4xl tracking-wide text-primary-foreground sm:text-5xl">Santa <span className="text-accent">Gestão</span></span>
               <span className="mt-4 max-w-xs text-sm text-primary-foreground/75">Consultoria empresarial e gestão de custos</span>
             </div>
           ) : (
-            <img src={logoAsset.url} width={264} height={146} alt="Santa Gestão — consultoria empresarial e treinamento em gestão de custos" onError={() => setHeroImageFailed(true)} fetchPriority="high" decoding="async" className="mx-auto h-auto w-full max-w-lg rounded-xl shadow-2xl ring-1 ring-accent/30" />
+            <img src={heroImageAttempt === 0 ? "/images/topoNome.jpg" : logoAsset.url} width={264} height={146} alt="Santa Gestão — consultoria empresarial e treinamento em gestão de custos" onError={() => setHeroImageAttempt(attempt => attempt + 1)} fetchPriority="high" decoding="async" className="mx-auto h-auto w-full max-w-lg rounded-xl shadow-2xl ring-1 ring-accent/30" />
           )}
         </div>
       </section>
@@ -179,12 +183,12 @@ export function Index() {
       <section id="sobre" className="bg-secondary/50 py-16 sm:py-24">
         <div className="mx-auto grid max-w-6xl gap-10 px-6 md:grid-cols-[0.85fr_1.25fr] lg:gap-16">
           <div className="mx-auto w-full max-w-sm md:sticky md:top-24 md:self-start">
-            {portraitImageFailed ? (
+            {portraitImageAttempt >= 2 ? (
               <div role="img" aria-label="Eni Bitencourt dos Santos" className="flex aspect-[4/5] w-full items-center justify-center rounded-lg bg-secondary shadow-xl">
                 <span className="font-display text-7xl text-primary">EB</span>
               </div>
             ) : (
-              <img src={portraitAsset.url} width={731} height={1024} alt="Eni Bitencourt dos Santos" onError={() => setPortraitImageFailed(true)} loading="lazy" decoding="async" className="h-auto w-full rounded-2xl object-cover shadow-xl" />
+              <img src={portraitImageAttempt === 0 ? "/images/eni-foto.jpg" : portraitAsset.url} width={731} height={1024} alt="Eni Bitencourt dos Santos" onError={() => setPortraitImageAttempt(attempt => attempt + 1)} loading="lazy" decoding="async" className="h-auto w-full rounded-2xl object-cover shadow-xl" />
             )}
             <p className="mt-6 font-display text-2xl">Eni Bitencourt dos Santos</p>
             <p className="mt-2 text-sm text-muted-foreground">Economista, Consultora Empresarial com foco nos Resultados Pretendidos, pesquisadora de terapias alternativas e saúde há mais de 30 anos.</p>
