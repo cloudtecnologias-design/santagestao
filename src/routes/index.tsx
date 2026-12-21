@@ -19,7 +19,7 @@ export const Route = createFileRoute("/")({
       { property: "og:url", content: SITE_URL },
       { property: "og:site_name", content: "Santa Gestão" },
       { property: "og:locale", content: "pt_BR" },
-      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:card", content: "summary" },
       { name: "twitter:title", content: PAGE_TITLE },
       { name: "twitter:description", content: DESC },
     ],
@@ -30,9 +30,32 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
+const faq = [
+  [
+    "O que é a Santa Gestão?",
+    "A Santa Gestão atua com consultoria empresarial e treinamento in company em formação e gestão de custos, com foco na autonomia das equipes e nos resultados das empresas."
+  ],
+  [
+    "Como a gestão de custos ajuda na formação do preço de venda?",
+    "Conhecer os custos permite analisar a viabilidade dos preços de venda, identificar perdas e avaliar os resultados da empresa."
+  ],
+  [
+    "Para quem é indicado o treinamento em gestão de custos?",
+    "Para empresas que desejam capacitar suas equipes para calcular, analisar e gerenciar custos e melhorar seus processos internos."
+  ],
+  [
+    "Quem é Eni Bitencourt dos Santos?",
+    "É economista formada em 1985, consultora empresarial com experiência em controladoria, administração financeira e treinamento de equipes de custos."
+  ],
+  [
+    "Como contratar a consultoria da Santa Gestão?",
+    "Entre em contato pelo e-mail eni@santagestao.com.br para conversar sobre as necessidades da empresa e o treinamento."
+  ]
+];
+
 const nav: [string, string][] = [
   ["Início", "#inicio"], ["Sobre nós", "#sobre"], ["Treinamento", "#treinamento"],
-  ["Oportunidades", "#oportunidades"], ["Centro Quantec", "https://centroquantec.com.br/"], ["Contato", "#contato"],
+  ["Oportunidades", "#oportunidades"], ["Centro Quantec", "https://centroquantec.com.br/"], ["Perguntas frequentes", "#perguntas-frequentes"], ["Contato", "#contato"],
 ];
 
 const isExternal = (href: string) => /^https?:\/\//.test(href);
@@ -59,8 +82,10 @@ export function Index() {
                 founder: {
                   "@type": "Person",
                   name: "Eni Bitencourt dos Santos",
+                  "@id": `${SITE_URL}#eni`,
                   jobTitle: "Economista e Consultora Empresarial",
                 },
+                hasOfferCatalog: { "@id": `${SITE_URL}#servicos` },
                 knowsAbout: [
                   "Gestão de custos",
                   "Formação de preços",
@@ -88,6 +113,21 @@ export function Index() {
                 isPartOf: { "@id": `${SITE_URL}#website` },
                 about: { "@id": `${SITE_URL}#organization` },
               },
+              {
+                "@type": "OfferCatalog",
+                "@id": `${SITE_URL}#servicos`,
+                name: "Consultoria e treinamento empresarial",
+                itemListElement: ["Consultoria em gestão de custos", "Formação de preços de venda", "Treinamento in company em gestão de custos"].map(name => ({
+                  "@type": "Offer",
+                  itemOffered: { "@type": "Service", name, provider: { "@id": `${SITE_URL}#organization` }, url: `${SITE_URL}#treinamento` },
+                })),
+              },
+              {
+                "@type": "FAQPage",
+                "@id": `${SITE_URL}#perguntas-frequentes`,
+                inLanguage: "pt-BR",
+                mainEntity: faq.map(([name, text]) => ({ "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text } })),
+              },
             ],
           }),
         }}
@@ -108,6 +148,7 @@ export function Index() {
         )}
       </header>
 
+      <main>
       <section id="inicio" className="bg-hero relative flex min-h-screen items-center text-primary-foreground">
         <div className="mx-auto grid max-w-6xl items-center gap-12 px-6 pt-28 pb-20 md:grid-cols-[1.3fr_1fr]">
           <div>
@@ -191,6 +232,21 @@ export function Index() {
         </div>
       </section>
 
+      <section id="perguntas-frequentes" className="py-24">
+        <div className="mx-auto max-w-4xl px-6">
+          <p className="eyebrow">Dúvidas frequentes</p>
+          <h2 className="mt-3 text-4xl md:text-5xl">Consultoria e gestão de custos: perguntas frequentes</h2>
+          <div className="mt-10 space-y-6">
+            {faq.map(([question, answer]) => (
+              <article key={question} className="rounded-lg border border-border p-6">
+                <h3 className="text-xl text-foreground">{question}</h3>
+                <p className="mt-3 leading-relaxed text-muted-foreground">{answer}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section id="contato" className="bg-secondary py-24">
         <div className="mx-auto max-w-3xl px-6 text-center">
           <p className="eyebrow">Fale conosco</p>
@@ -200,6 +256,7 @@ export function Index() {
         </div>
       </section>
 
+      </main>
       <footer className="bg-primary py-10 text-sm text-primary-foreground/70">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-6 md:flex-row">
           <p>© 2027 Santa Gestão</p>
