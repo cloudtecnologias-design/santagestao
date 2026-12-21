@@ -1,0 +1,1 @@
+import{i as e,p as t}from"./index-BUHsxPL6.js";import{t as n}from"./service-page-kymgBerV.js";var r=t(),i=()=>(0,r.jsx)(n,{service:e});export{i as component};
