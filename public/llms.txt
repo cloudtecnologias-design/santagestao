@@ -2,6 +2,13 @@
 
 > Consultoria empresarial e treinamento in company em gestão de custos, formação de preços e controladoria para empresas.
 
+## Conteúdo oficial
+- [Página inicial](https://santagestao.com.br/): apresentação da consultoria empresarial.
+- [Trajetória profissional](https://santagestao.com.br/#sobre): formação em Economia em 1985 e experiência em controladoria e administração financeira.
+- [Treinamento in company](https://santagestao.com.br/#treinamento): formação e gestão de custos, capacitação de equipes e preços de venda.
+- [Perguntas frequentes](https://santagestao.com.br/#perguntas-frequentes): serviços, público e contratação.
+- [Contato](https://santagestao.com.br/#contato): canal oficial de atendimento.
+
 ## Site oficial
 - https://santagestao.com.br/
 
