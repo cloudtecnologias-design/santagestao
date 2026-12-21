@@ -20,6 +20,15 @@ export default defineConfig({
     tanstackStart({
       spa: {
         enabled: true,
+        // Reserva um caminho separado para o shell, permitindo pré-renderizar /.
+        maskPath: '/?__spa_shell=1',
+      },
+      // Gera HTML completo das páginas públicas, preservando o shell SPA.
+      prerender: {
+        enabled: true,
+        crawlLinks: false,
+        autoStaticPathsDiscovery: true,
+        autoSubfolderIndex: true,
       },
     }),
     viteReact(),

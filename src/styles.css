@@ -167,3 +167,77 @@
   visibility: hidden !important;
   pointer-events: none !important;
 }
+
+/* Santa Gestão: navegação, contraste e controles acessíveis. */
+@layer base {
+  main section[id],
+  main article[id],
+  #privacidade {
+    scroll-margin-top: 5.5rem;
+  }
+
+  :where(a, button, input, select, textarea, summary):focus-visible {
+    outline: 3px solid var(--ring);
+    outline-offset: 3px;
+  }
+
+  summary::marker {
+    color: var(--primary);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@utility service-card {
+  transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+  &:hover {
+    border-color: var(--accent);
+    box-shadow: 0 10px 30px oklch(0.32 0.06 160 / 10%);
+  }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    &:hover { transform: translateY(-3px); }
+  }
+}
+
+.eyebrow { color: var(--primary); letter-spacing: 0.16em; }
+.bg-primary .eyebrow, .bg-hero .eyebrow { color: var(--accent); }
+
+.skip-link {
+  position: fixed;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 60;
+  transform: translateY(-150%);
+  background: var(--accent);
+  color: var(--accent-foreground);
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius);
+  font-weight: 700;
+}
+.skip-link:focus { transform: translateY(0); }
+
+@utility contact-label {
+  display: grid;
+  gap: 0.35rem;
+  min-width: 0;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+@utility contact-field {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--muted-foreground);
+  border-radius: var(--radius);
+  background: var(--background);
+  color: var(--foreground);
+  font-size: 1rem;
+  font-weight: 400;
+}

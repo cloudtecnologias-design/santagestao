@@ -56,7 +56,7 @@ jobs:
         run: |
           cat > "${{ steps.locate-shell.outputs.deploy_dir }}/.htaccess" <<'HTACCESS'
           # TanStack Start SPA hospedado em Apache
-          DirectoryIndex _shell.html
+          DirectoryIndex index.html _shell.html
 
           RewriteEngine On
 
@@ -66,7 +66,7 @@ jobs:
           RewriteRule ^ _shell.html [L]
 
           <IfModule mod_headers.c>
-            <FilesMatch "_shell\.html$">
+            <FilesMatch "(?:index|_shell)\.html$">
               Header set Cache-Control "no-cache, no-store, must-revalidate"
             </FilesMatch>
             <FilesMatch "\.(?:js|css|woff2|woff|svg|png|jpg|jpeg|webp|gif|ico)$">

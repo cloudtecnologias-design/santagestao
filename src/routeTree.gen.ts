@@ -10,33 +10,102 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ConsultoriaEmpresarialRouteImport } from './routes/consultoria-empresarial'
+import { Route as ConteudosRouteImport } from './routes/conteudos'
+import { Route as FormacaoDePrecosRouteImport } from './routes/formacao-de-precos'
+import { Route as GestaoDeCustosRouteImport } from './routes/gestao-de-custos'
+import { Route as TreinamentoInCompanyRouteImport } from './routes/treinamento-in-company'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ConsultoriaEmpresarialRoute = ConsultoriaEmpresarialRouteImport.update({
+  id: '/consultoria-empresarial',
+  path: '/consultoria-empresarial',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ConteudosRoute = ConteudosRouteImport.update({
+  id: '/conteudos',
+  path: '/conteudos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FormacaoDePrecosRoute = FormacaoDePrecosRouteImport.update({
+  id: '/formacao-de-precos',
+  path: '/formacao-de-precos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GestaoDeCustosRoute = GestaoDeCustosRouteImport.update({
+  id: '/gestao-de-custos',
+  path: '/gestao-de-custos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TreinamentoInCompanyRoute = TreinamentoInCompanyRouteImport.update({
+  id: '/treinamento-in-company',
+  path: '/treinamento-in-company',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/consultoria-empresarial': typeof ConsultoriaEmpresarialRoute
+  '/conteudos': typeof ConteudosRoute
+  '/formacao-de-precos': typeof FormacaoDePrecosRoute
+  '/gestao-de-custos': typeof GestaoDeCustosRoute
+  '/treinamento-in-company': typeof TreinamentoInCompanyRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/consultoria-empresarial': typeof ConsultoriaEmpresarialRoute
+  '/conteudos': typeof ConteudosRoute
+  '/formacao-de-precos': typeof FormacaoDePrecosRoute
+  '/gestao-de-custos': typeof GestaoDeCustosRoute
+  '/treinamento-in-company': typeof TreinamentoInCompanyRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/consultoria-empresarial': typeof ConsultoriaEmpresarialRoute
+  '/conteudos': typeof ConteudosRoute
+  '/formacao-de-precos': typeof FormacaoDePrecosRoute
+  '/gestao-de-custos': typeof GestaoDeCustosRoute
+  '/treinamento-in-company': typeof TreinamentoInCompanyRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/consultoria-empresarial'
+    | '/conteudos'
+    | '/formacao-de-precos'
+    | '/gestao-de-custos'
+    | '/treinamento-in-company'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/consultoria-empresarial'
+    | '/conteudos'
+    | '/formacao-de-precos'
+    | '/gestao-de-custos'
+    | '/treinamento-in-company'
+  id:
+    | '__root__'
+    | '/'
+    | '/consultoria-empresarial'
+    | '/conteudos'
+    | '/formacao-de-precos'
+    | '/gestao-de-custos'
+    | '/treinamento-in-company'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ConsultoriaEmpresarialRoute: typeof ConsultoriaEmpresarialRoute
+  ConteudosRoute: typeof ConteudosRoute
+  FormacaoDePrecosRoute: typeof FormacaoDePrecosRoute
+  GestaoDeCustosRoute: typeof GestaoDeCustosRoute
+  TreinamentoInCompanyRoute: typeof TreinamentoInCompanyRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +117,51 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/consultoria-empresarial': {
+      id: '/consultoria-empresarial'
+      path: '/consultoria-empresarial'
+      fullPath: '/consultoria-empresarial'
+      preLoaderRoute: typeof ConsultoriaEmpresarialRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/conteudos': {
+      id: '/conteudos'
+      path: '/conteudos'
+      fullPath: '/conteudos'
+      preLoaderRoute: typeof ConteudosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/formacao-de-precos': {
+      id: '/formacao-de-precos'
+      path: '/formacao-de-precos'
+      fullPath: '/formacao-de-precos'
+      preLoaderRoute: typeof FormacaoDePrecosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/gestao-de-custos': {
+      id: '/gestao-de-custos'
+      path: '/gestao-de-custos'
+      fullPath: '/gestao-de-custos'
+      preLoaderRoute: typeof GestaoDeCustosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/treinamento-in-company': {
+      id: '/treinamento-in-company'
+      path: '/treinamento-in-company'
+      fullPath: '/treinamento-in-company'
+      preLoaderRoute: typeof TreinamentoInCompanyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ConsultoriaEmpresarialRoute: ConsultoriaEmpresarialRoute,
+  ConteudosRoute: ConteudosRoute,
+  FormacaoDePrecosRoute: FormacaoDePrecosRoute,
+  GestaoDeCustosRoute: GestaoDeCustosRoute,
+  TreinamentoInCompanyRoute: TreinamentoInCompanyRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
