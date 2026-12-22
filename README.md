@@ -2,6 +2,7 @@
 
 criar um site moderno, responsivo em html, usando os textos, imagens e links do site https://santagestao.com.br/
 ok 22/12/2026 12:57
+ok 22/12/2026 18:11
 This project was built with [Lovable](https://lovable.dev).
 
 **Live app**: https://santagestao.lovable.app
