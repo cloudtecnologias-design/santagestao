@@ -1,1 +1,0 @@
-import{n as e,p as t}from"./index-CNB6_ZeQ.js";import{t as n}from"./service-page-YJetMtvf.js";var r=t(),i=()=>(0,r.jsx)(n,{service:e});export{i as component};

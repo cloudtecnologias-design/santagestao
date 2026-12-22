@@ -1,0 +1,1 @@
+import{p as e,r as t}from"./index-muQQmMLs.js";import{t as n}from"./service-page-C6Tr4_FW.js";var r=e(),i=()=>(0,r.jsx)(n,{service:t});export{i as component};
